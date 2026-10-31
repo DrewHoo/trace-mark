@@ -1,0 +1,13 @@
+{
+  "name": "trace-mark",
+  "version": "1.0.0",
+  "description": "scripts for the trace-mark skill",
+  "directories": {
+    "example": "examples"
+  },
+  "dependencies": {
+    "potrace": "^2.1.8",
+    "sharp": "^0.35.5"
+  },
+  "private": true
+}

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Upscale a small scan 4x with Real-ESRGAN before masking: halftone dots become lines again.
+"""Try a 4x Real-ESRGAN upscale before masking a small scan.
 
     upscale.py SRC OUT.png [--crop L,T,R,B] [--model 4]
 
-Model 4 is realesrgan-x4plus-anime, the one for line art; 3 is x4plus (photos).
-Runs on the GPU through ncnn, about a second for a 500px crop. Needs the
-realesrgan-ncnn-py package: `uv venv sr && uv pip install --python sr/bin/python realesrgan-ncnn-py pillow`.
+In realesrgan-ncnn-py 2.0.0, model 4 is x4plus and 3 is x4plus-anime.
+Requires Pillow and a compatible GPU at index 0. See README.md for setup.
 """
 import argparse
 from PIL import Image

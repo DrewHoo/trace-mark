@@ -1,6 +1,6 @@
 # trace-mark
 
-An agent skill for turning a photo of a printed emblem into a one-color SVG. You can also run the scripts directly.
+You can turn a bitmap of a printed logo into a one-color vector image (SVG), even if all you have is a photo of the object it was printed on. `trace-mark` is an agent skill, and you can also run the scripts directly.
 
 <img src="examples/scan.jpg" width="188" alt="Simulated scan of a gold sun and waves on blue"> <img src="examples/preview.png" width="440" alt="Traced sun and waves at 128 and 18 pixels on dark and light backgrounds">
 
@@ -46,3 +46,7 @@ Compare masks made from the original crop at `--scale 4` and the upscaled image 
 - Peter Selinger’s [Potrace](https://potrace.sourceforge.net/potrace.pdf) converts a binary bitmap into smooth outlines. This skill uses the [JavaScript port](https://github.com/tooolbox/node-potrace).
 - The mask uses [SciPy](https://docs.scipy.org/doc/scipy/reference/ndimage.html) and [scikit-image](https://scikit-image.org/docs/stable/api/skimage.morphology.html) for filtering and morphological operations such as closing gaps and thickening strokes.
 - The optional upscaler runs Xintao Wang and collaborators’ [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) through [realesrgan-ncnn-py](https://github.com/Final2x/realesrgan-ncnn-py).
+
+## License
+
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)

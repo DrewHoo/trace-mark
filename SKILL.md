@@ -1,17 +1,16 @@
 ---
 name: trace-mark
-description: Trace a printed logo or emblem from a photo or scan into a one-color SVG. Use when the only artwork is on a physical object, an automatic trace turns lines into dots or blobs, or fine detail disappears at small sizes.
+description: Convert a bitmap of a logo or emblem into a one-color vector image (SVG). Use for tracing photos and scans of printed artwork, especially when automatic tracing turns lines into dots or blobs or fine detail disappears at small sizes.
 ---
 
-# Trace a mark from a scan
+# Trace a bitmap into a vector image
 
 Run the commands from the skill directory. See the [README](README.md) for setup and a worked example. Keep intermediate files in a separate working directory.
 
 ## Choose the source
 
 1. Inspect the original at full resolution. Count pixels across the emblem itself. A close-up can have more detail than a larger photo of the whole object. If the lines break into dots and a search is appropriate, look for a flat, front-facing scan of the same design in archives, collections or auction listings. Check that the details match before switching sources.
-2. Record the source, creator, and terms of use for the image and the design separately. Flag any uncertainty about permission for the intended use before publishing.
-3. Crop with about 5% margin on each side. Note the ink and background colors, gaps between strokes, and any border touching the artwork.
+2. Crop with about 5% margin on each side. Note the ink and background colors, gaps between strokes, and any border touching the artwork.
 
 ## Separate the ink
 
@@ -47,4 +46,4 @@ node scripts/vectorize.mjs "$work/mask.png" "$work/mark.svg"
 node scripts/sheet.mjs "$work/preview.png" "$work/mark.svg"
 ```
 
-Inspect the preview on both backgrounds. At 128px, compare the details and interior spaces with the source. At 18px, check the outline and proportions. Adjust the mask and retrace if needed. Check the actual display size in the destination when available. Deliver the SVG with the source notes, crop coordinates and final settings.
+Inspect the preview on both backgrounds. At 128px, compare the details and interior spaces with the source. At 18px, check the outline and proportions. Adjust the mask and retrace if needed. Check the actual display size in the destination when available.

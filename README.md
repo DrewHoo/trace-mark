@@ -37,22 +37,15 @@ echo "$work"
 
 The original use was a small icon, so `--fat 9` thickens the lines. For a large print or a faithful copy, try `--fat 0` first. The SVG’s 128-unit coordinate system scales to any output size.
 
-## Compare settings
+## Why use color?
 
-<img src="examples/scan.jpg" width="188" alt="Simulated scan of a gold sun and waves on blue"> <img src="examples/preview.png" width="440" alt="Traced sun and waves at 128 and 18 pixels on dark and light backgrounds">
+White pixels are what the tracer would treat as ink. These are the same matchbook crop at two thresholds, before any cleanup.
 
-In this synthetic scan the two colors have the same average RGB brightness. A brightness threshold mostly picks up JPEG noise.
+<img src="examples/matchbook-masks.png" width="100%" alt="At 0.40, brightness and color both pick out the bird. At 0.25, brightness picks up a noisy patch of paper across the head and wings. Color keeps the bird distinct.">
 
-```sh
-work=$(mktemp -d)
-python scripts/mask.py examples/scan.jpg "$work/mask.png" \
-  --ink gold-on-blue --fat 3 --sheet "$work/options.png"
-node scripts/vectorize.mjs "$work/mask.png" "$work/mark.svg"
-node scripts/sheet.mjs "$work/preview.png" "$work/mark.svg"
-echo "$work"
-```
+At the default threshold (`0.40`), brightness alone works fairly well. Lower it to `0.25` to catch faint strokes and the bright patch of blue paper above the wings passes the threshold too. The paper is still blue, so `--ink gold-on-blue` can separate it from the gold.
 
-Open `options.png` in the printed directory to compare six masks. The second mask produces `mark.svg`. The optional `preview.png` shows three colors at two example icon sizes (128px and 18px). See [the tuning guide](SKILL.md#separate-the-ink) for other scans.
+To compare settings on your own scan, add `--sheet "$work/options.png"` to the `mask.py` command. See [the tuning guide](SKILL.md#separate-the-ink) for how to read the six variations.
 
 ## Optional upscaling
 
@@ -75,4 +68,4 @@ Compare masks made from the original crop at `--scale 4` and the upscaled image 
 
 ## License
 
-[MIT + NO CLAUDE (MITNC-1.0)](LICENSE) covers the skill, scripts and synthetic example. The historical matchbook images and their derivatives are excluded.
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE) covers the skill and scripts. The historical matchbook images and their derivatives are excluded.

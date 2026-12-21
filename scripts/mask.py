@@ -7,8 +7,8 @@
 
 Separates the ink from the field by color (the ink channel), upscales, blurs the
 halftone together, thresholds, closes the strokes, drops components under
---keep pixels (foil specks, border fragments), fattens the strokes by --fat so
-they hold at 128px, smooths the edge, and writes white ink on black. --fill
+--keep pixels (foil specks, border fragments), thickens strokes by --fat
+pixels, smooths the edge, and writes white ink on black. --fill
 fills every enclosed region first: a silhouette instead of the line drawing.
 --sheet writes six settings around the chosen ones, to pick from by eye.
 Needs Pillow, numpy, scipy and scikit-image.
